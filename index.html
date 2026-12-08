@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf8ff">
+  <title>AI Predictor &amp; Custom Paket Builder — myIM3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="back-button" href="#" aria-label="Kembali ke Beranda myIM3">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="account">
+        <h1>AI Predictor &amp; Builder</h1>
+        <p>0857-1942-8830 <span aria-hidden="true">•</span> Prabayar</p>
+      </div>
+      <div class="points">
+        <span class="material-symbols-outlined" aria-hidden="true">stars</span>
+        <span>1.240 Poin</span>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="prediction-card card" aria-labelledby="predictor-heading">
+        <div class="section-topline">
+          <span class="ai-chip"><span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span> Prediksi AI</span>
+          <span class="accuracy">Akurasi 94%</span>
+        </div>
+
+        <div>
+          <h2 id="predictor-heading">Kuota habis 4 hari lagi</h2>
+          <p class="supporting-copy">Pemakaian rata-rata <strong>1,4 GB/hari</strong>. Estimasi kebutuhanmu bulan ini <strong>42 GB</strong>.</p>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-heading">
+            <strong>Proyeksi Kuota</strong>
+            <div class="chart-legend">
+              <span><i class="legend-dot actual-dot"></i>Aktual</span>
+              <span><i class="legend-dot forecast-dot"></i>Prediksi AI</span>
+            </div>
+          </div>
+          <svg class="forecast-chart" viewBox="0 0 640 150" role="img" aria-label="Grafik prediksi sisa kuota data hingga habis dalam 4 hari">
+            <line x1="8" y1="24" x2="632" y2="24" class="grid-line"></line>
+            <line x1="8" y1="72" x2="632" y2="72" class="grid-line"></line>
+            <line x1="8" y1="120" x2="632" y2="120" class="grid-line baseline"></line>
+            <path d="M 16 28 C 112 34, 196 54, 350 82" class="actual-line"></path>
+            <path d="M 350 82 C 430 96, 495 108, 580 120" class="forecast-line"></path>
+            <circle cx="350" cy="82" r="6" class="current-marker"></circle>
+            <circle cx="580" cy="120" r="6" class="zero-marker"></circle>
+            <text x="580" y="103" text-anchor="middle" class="chart-value">0 GB (11 Des)</text>
+            <text x="16" y="145" class="axis-label">1 Des</text>
+            <text x="350" y="145" text-anchor="middle" class="axis-label axis-strong">Hari Ini (5,6 GB)</text>
+            <text x="632" y="145" text-anchor="end" class="axis-label">15 Des</text>
+          </svg>
+        </div>
+
+        <div class="usage-breakdown">
+          <strong class="subheading">Pola Pemakaian Terbesar</strong>
+          <div class="usage-item">
+            <div class="usage-label"><span><span class="material-symbols-outlined usage-icon red-icon">play_circle</span>Streaming (YouTube, Netflix)</span><span>46% <b>•</b> 19,3 GB</span></div>
+            <div class="progress-track"><span class="progress-fill streaming-fill"></span></div>
+          </div>
+          <div class="usage-item">
+            <div class="usage-label"><span><span class="material-symbols-outlined usage-icon blue-icon">forum</span>Sosial Media (TikTok, IG, WA)</span><span>32% <b>•</b> 13,4 GB</span></div>
+            <div class="progress-track"><span class="progress-fill social-fill"></span></div>
+          </div>
+          <div class="usage-item">
+            <div class="usage-label"><span><span class="material-symbols-outlined usage-icon yellow-icon">sports_esports</span>Gaming &amp; Browsing</span><span>22% <b>•</b> 9,3 GB</span></div>
+            <div class="progress-track"><span class="progress-fill gaming-fill"></span></div>
+          </div>
+        </div>
+
+        <div class="recommendation">
+          <div class="recommendation-copy">
+            <p>Rekomendasi pas: <strong>30 GB Utama + Streaming &amp; Sosmed</strong></p>
+            <span class="saving">Hemat Rp 18rb</span>
+          </div>
+          <button id="apply-ai-btn" class="button button-yellow" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+            Terapkan Rekomendasi AI
+          </button>
+        </div>
+      </section>
+
+      <section class="builder-section" aria-labelledby="builder-heading">
+        <div class="builder-heading">
+          <h2 id="builder-heading">Custom Paket Builder</h2>
+          <span id="total-quota-pill" class="quota-pill">Total: 48 GB</span>
+        </div>
+
+        <div class="builder-card card">
+          <label class="quota-control" for="main-quota-slider">
+            <span class="control-heading"><strong>Kuota Utama</strong><output id="main-quota-display" for="main-quota-slider">30 GB</output></span>
+            <input id="main-quota-slider" type="range" min="5" max="100" value="30" step="5">
+            <span class="range-hints"><span>5 GB</span><span class="range-description">Berlaku 24 jam semua jaringan</span><span>100 GB</span></span>
+          </label>
+
+          <div class="duration-control">
+            <strong class="control-title">Masa Aktif</strong>
+            <div class="duration-options" role="group" aria-label="Pilih masa aktif paket">
+              <button class="duration-chip" type="button" data-duration="7" aria-pressed="false">7 Hari</button>
+              <button class="duration-chip" type="button" data-duration="14" aria-pressed="false">14 Hari</button>
+              <button class="duration-chip selected" type="button" data-duration="30" aria-pressed="true">30 Hari</button>
+            </div>
+          </div>
+
+          <div class="addons-section">
+            <div class="addons-heading"><strong class="control-title">Ekstra Kuota Aplikasi</strong><span>Opsional</span></div>
+            <div class="addon-grid">
+              <button class="addon-card is-selected" type="button" data-addon="streaming" data-gb="10" data-price="12000" aria-pressed="true">
+                <span class="addon-top"><span class="material-symbols-outlined addon-icon">play_circle</span><span class="material-symbols-outlined addon-check">check_circle</span></span>
+                <span class="addon-info"><strong>Streaming HD</strong><span>10 GB YouTube &amp; Vidio</span></span>
+                <span class="addon-price">+Rp 12.000</span>
+              </button>
+              <button class="addon-card is-selected" type="button" data-addon="sosmed" data-gb="8" data-price="8000" aria-pressed="true">
+                <span class="addon-top"><span class="material-symbols-outlined addon-icon">forum</span><span class="material-symbols-outlined addon-check">check_circle</span></span>
+                <span class="addon-info"><strong>Sosmed Puas</strong><span>8 GB TikTok, IG &amp; WA</span></span>
+                <span class="addon-price">+Rp 8.000</span>
+              </button>
+              <button class="addon-card" type="button" data-addon="gaming" data-gb="10" data-price="10000" aria-pressed="false">
+                <span class="addon-top"><span class="material-symbols-outlined addon-icon">sports_esports</span><span class="material-symbols-outlined addon-check">add_circle</span></span>
+                <span class="addon-info"><strong>Gaming Pro</strong><span>10 GB MLBB &amp; FF</span></span>
+                <span class="addon-price">+Rp 10.000</span>
+              </button>
+              <button class="addon-card" type="button" data-addon="5g" data-gb="0" data-price="15000" aria-pressed="false">
+                <span class="addon-top"><span class="material-symbols-outlined addon-icon">speed</span><span class="material-symbols-outlined addon-check">add_circle</span></span>
+                <span class="addon-info"><strong>5G Booster</strong><span>Prioritas jaringan 5G</span></span>
+                <span class="addon-price">+Rp 15.000</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="checkout-dock">
+      <div class="checkout-total">
+        <div class="checkout-label"><span>Total Bayar</span><span class="points-badge">+450 IMPoin</span></div>
+        <strong id="total-price-display">Rp 65.000</strong>
+      </div>
+      <button id="buy-package-btn" class="button button-red" type="button">Beli Paket Custom</button>
+    </footer>
+
+    <div id="action-toast" class="toast" role="status" aria-live="polite">
+      <span id="action-toast-text">Rekomendasi AI diterapkan!</span>
+      <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const slider = document.getElementById('main-quota-slider');
+      const mainQuotaDisplay = document.getElementById('main-quota-display');
+      const totalQuotaPill = document.getElementById('total-quota-pill');
+      const totalPriceDisplay = document.getElementById('total-price-display');
+      const durationChips = [...document.querySelectorAll('.duration-chip')];
+      const addonCards = [...document.querySelectorAll('.addon-card')];
+      const toast = document.getElementById('action-toast');
+      const toastText = document.getElementById('action-toast-text');
+      const durationMultiplier = { 7: 0.45, 14: 0.7, 30: 1 };
+      let selectedDuration = 30;
+      let toastTimer;
+
+      function formatRupiah(amount) {
+        return 'Rp ' + Math.round(amount).toLocaleString('id-ID');
+      }
+
+      function recalculate() {
+        const mainGb = Number(slider.value);
+        let addonGb = 0;
+        let addonPrice = 0;
+        addonCards.forEach((card) => {
+          if (card.getAttribute('aria-pressed') === 'true') {
+            addonGb += Number(card.dataset.gb);
+            addonPrice += Number(card.dataset.price);
+          }
+        });
+        mainQuotaDisplay.textContent = mainGb + ' GB';
+        totalQuotaPill.textContent = 'Total: ' + (mainGb + addonGb) + ' GB';
+        totalPriceDisplay.textContent = formatRupiah(mainGb * 1500 * durationMultiplier[selectedDuration] + addonPrice);
+      }
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2800);
+      }
+
+      function setAddonSelected(card, selected) {
+        card.setAttribute('aria-pressed', String(selected));
+        card.classList.toggle('is-selected', selected);
+        card.querySelector('.addon-check').textContent = selected ? 'check_circle' : 'add_circle';
+      }
+
+      slider.addEventListener('input', recalculate);
+      durationChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          selectedDuration = Number(chip.dataset.duration);
+          durationChips.forEach((option) => {
+            const selected = option === chip;
+            option.setAttribute('aria-pressed', String(selected));
+            option.classList.toggle('selected', selected);
+          });
+          recalculate();
+        });
+      });
+
+      addonCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          setAddonSelected(card, card.getAttribute('aria-pressed') !== 'true');
+          recalculate();
+        });
+      });
+
+      document.getElementById('apply-ai-btn').addEventListener('click', () => {
+        slider.value = '30';
+        selectedDuration = 30;
+        durationChips.forEach((chip) => {
+          const selected = chip.dataset.duration === '30';
+          chip.setAttribute('aria-pressed', String(selected));
+          chip.classList.toggle('selected', selected);
+        });
+        addonCards.forEach((card) => {
+          setAddonSelected(card, card.dataset.addon === 'streaming' || card.dataset.addon === 'sosmed');
+        });
+        recalculate();
+        showToast('Rekomendasi AI (48 GB • 30 Hari) diterapkan!');
+      });
+
+      document.getElementById('buy-package-btn').addEventListener('click', () => {
+        showToast('Paket custom ' + totalQuotaPill.textContent.replace('Total: ', '') + ' siap dibayar (' + totalPriceDisplay.textContent + ')');
+      });
+
+      document.querySelector('.back-button').addEventListener('click', (event) => event.preventDefault());
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
